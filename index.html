@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 95%;
+}
+
+#wishBtn {
+    padding: 18px 35px;
+    border: none;
+    border-radius: 40px;
+    background: #ff4081;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+#wishBtn:hover {
+    transform: scale(1.08);
+}
+
+#birthday {
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    color: white;
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-shadow: 2px 3px 5px #555;
+}
+
+.cake {
+    width: 320px;
+    height: 130px;
+    background: #8b4513;
+    border-radius: 20px 20px 30px 30px;
+    margin: 100px auto 20px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 35px;
+    background: #ffb6c1;
+    top: 0;
+    left: 0;
+    border-radius: 20px;
+}
+
+.candles {
+    position: absolute;
+    top: -90px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.candle {
+    width: 10px;
+    height: 55px;
+    background: #fff;
+    border-radius: 4px;
+    position: relative;
+    margin: 4px;
+}
+
+.candle:nth-child(3n) {
+    background: #ff4081;
+}
+
+.candle:nth-child(3n+1) {
+    background: #42a5f5;
+}
+
+.candle:nth-child(3n+2) {
+    background: #ffd740;
+}
+
+.flame {
+    width: 15px;
+    height: 22px;
+    background: orange;
+    border-radius: 50% 50% 50% 50%;
+    position: absolute;
+    top: -23px;
+    left: -2px;
+    box-shadow: 0 0 15px yellow;
+    animation: flicker 0.15s infinite alternate;
+}
+
+.flame.off {
+    display: none;
+}
+
+#message {
+    display: none;
+    color: white;
+    margin-top: 25px;
+    animation: pop 0.8s ease;
+}
+
+#message h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#message p {
+    font-size: 20px;
+}
+
+#hint {
+    color: white;
+    margin-top: 15px;
+    font-size: 17px;
+    display: none;
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.15) rotate(3deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.smoke {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ddd;
+    border-radius: 50%;
+    top: -25px;
+    left: 0;
+    animation: smoke 1.5s ease-out forwards;
+}
+
+@keyframes smoke {
+    0% {
+        opacity: 0.8;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(3);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- First Screen -->
+    <div id="start">
+        <button id="wishBtn" onclick="startBirthday()">
+            🎁 Open Birthday Wish 🎁
+        </button>
+    </div>
+
+    <!-- Birthday Screen -->
+    <div id="birthday">
+
+        <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+
+        <div class="cake">
+
+            <div class="candles" id="candles"></div>
+
+        </div>
+
+        <div id="hint">
+            💨 Blow the candles! 💨
+        </div>
+
+        <div id="message">
+            <h2>🎂 Happy Birthday! 🎂</h2>
+            <p>
+                May your life be filled with happiness,  
+                love, smiles and beautiful memories! ❤️✨
+            </p>
+            <p style="margin-top:15px;">
+                🥳 Have an amazing birthday! 🥳
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let candles = document.getElementById("candles");
+
+/* Create 20 Candles */
+for (let i = 1; i <= 20; i++) {
+
+    let candle = document.createElement("div");
+    candle.className = "candle";
+
+    let flame = document.createElement("div");
+    flame.className = "flame";
+
+    candle.appendChild(flame);
+    candles.appendChild(candle);
+}
+
+
+/* Open Birthday */
+function startBirthday() {
+
+    document.getElementById("start").style.display = "none";
+    document.getElementById("birthday").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("hint").style.display = "block";
+    }, 1200);
+
+    // Automatically listen for blowing
+    startMic();
+}
+
+
+/* Microphone / Blow Detection */
+async function startMic() {
+
+    try {
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        const audioContext = new AudioContext();
+        const analyser = audioContext.createAnalyser();
+
+        const microphone = audioContext.createMediaStreamSource(stream);
+
+        microphone.connect(analyser);
+
+        analyser.fftSize = 256;
+
+        const dataArray = new Uint8Array(
+            analyser.frequencyBinCount
+        );
+
+        function detectBlow() {
+
+            analyser.getByteTimeDomainData(dataArray);
+
+            let max = 0;
+
+            for (let i = 0; i < dataArray.length; i++) {
+
+                let value = Math.abs(dataArray[i] - 128);
+
+                if (value > max) {
+                    max = value;
+                }
+            }
+
+            // Blow detected
+            if (max > 45) {
+
+                blowCandles();
+
+                stream.getTracks().forEach(
+                    track => track.stop()
+                );
+
+                return;
+            }
+
+            requestAnimationFrame(detectBlow);
+        }
+
+        detectBlow();
+
+    } catch (error) {
+
+        // If microphone is not allowed,
+        // candles can still be clicked manually.
+
+        document.getElementById("hint").innerHTML =
+            "👆 Tap the candles to blow them out!";
+    }
+}
+
+
+/* Blow Candles */
+function blowCandles() {
+
+    let flames = document.querySelectorAll(".flame");
+
+    flames.forEach((flame, index) => {
+
+        setTimeout(() => {
+
+            flame.classList.add("off");
+
+            // Smoke effect
+            let smoke = document.createElement("div");
+            smoke.className = "smoke";
+
+            flame.parentElement.appendChild(smoke);
+
+        }, index * 80);
+
+    });
+
+    playUfffSound();
+
+    setTimeout(() => {
+
+        document.getElementById("hint").style.display =
+            "none";
+
+        document.getElementById("message").style.display =
+            "block";
+
+    }, 2200);
+}
+
+
+/* Ufff Sound */
+function playUfffSound() {
+
+    const audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+    )();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+        180,
+        audioContext.currentTime
+    );
+
+    oscillator.frequency.exponentialRampToValueAtTime(
+        60,
+        audioContext.currentTime + 0.8
+    );
+
+    gain.gain.setValueAtTime(
+        0.25,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.01,
+        audioContext.currentTime + 0.8
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+
+    oscillator.stop(
+        audioContext.currentTime + 0.8
+    );
+}
+
+
+/* Manual candle click */
+document.querySelectorAll(".candle").forEach(candle => {
+
+    candle.addEventListener("click", () => {
+
+        let flame = candle.querySelector(".flame");
+
+        if (!flame.classList.contains("off")) {
+
+            flame.classList.add("off");
+
+            let smoke = document.createElement("div");
+            smoke.className = "smoke";
+
+            candle.appendChild(smoke);
+        }
+
+        let remaining =
+            document.querySelectorAll(".flame:not(.off)");
+
+        if (remaining.length === 0) {
+
+            playUfffSound();
+
+            document.getElementById("hint").style.display =
+                "none";
+
+            document.getElementById("message").style.display =
+                "block";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
